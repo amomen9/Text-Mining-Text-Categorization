@@ -1,1 +1,2 @@
-# Text-Mining-Assignment-1
+# Template Repository README; to be written to later
+
