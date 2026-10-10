@@ -1,0 +1,18 @@
+.venv/
+.vscode/
+tempCodeRunner*
+__pycache__/
+.ipynb_checkpoints
+spaCy Notes.docx
+spaCy_tests.py
+*.log
+.sixth/
+.claude/
+CLAUDE.md
+.pyc
+temp*
+tmp_*
+tmp/
+temp/
+Report/
+Draft Report/
