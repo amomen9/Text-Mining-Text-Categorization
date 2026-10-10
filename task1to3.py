@@ -1,5 +1,5 @@
 """
-This script does:
+This script covers task 1, 2, and 3 for Text Mining Assignment 1:
 1. Loads all 20 categories from the 20 newsgroups dataset.
 2. Compares three sklearn classifiers, including Logistic Regression.
 3. Compares three feature types: counts, term frequency, and tf-idf.
