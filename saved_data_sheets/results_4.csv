@@ -1,0 +1,10 @@
+Feature,Classifier,Precision (macro),Recall (macro),F1 (macro),Precision (weighted),Recall (weighted),F1 (weighted),Time (s)
+lowercase=True,Linear SVC,0.851,0.846,0.846,0.854,0.853,0.852,3.06
+lowercase=False,Linear SVC,0.848,0.843,0.844,0.852,0.851,0.849,3.17
+stop_words=english,Linear SVC,0.850,0.844,0.845,0.853,0.851,0.850,2.72
+stop_words=None,Linear SVC,0.851,0.846,0.846,0.854,0.853,0.852,3.10
+"analyzer=word, ngram_range=(1, 1)",Linear SVC,0.851,0.846,0.846,0.854,0.853,0.852,3.12
+"analyzer=word, ngram_range=(1, 2)",Linear SVC,0.856,0.850,0.851,0.859,0.857,0.856,12.75
+"analyzer=word, ngram_range=(2, 2)",Linear SVC,0.805,0.800,0.800,0.806,0.804,0.803,10.25
+"analyzer=char, ngram_range=(2, 4)",Linear SVC,0.841,0.837,0.837,0.845,0.845,0.843,56.40
+"analyzer=char_wb, ngram_range=(2, 4)",Linear SVC,0.838,0.834,0.834,0.842,0.842,0.841,45.25
