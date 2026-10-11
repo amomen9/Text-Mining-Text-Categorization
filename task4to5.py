@@ -7,7 +7,7 @@ This script covers task 1, 2, and 3 for Text Mining Assignment 1:
 #%%
 from __future__ import annotations
 
-import csv
+
 import os
 from dataclasses import dataclass
 from datetime import datetime
@@ -63,18 +63,6 @@ def build_classifiers():
         "Linear SVC": LinearSVC(random_state=42, max_iter=10000), #increased to 10000 to aviod warning
     }
 
-#------------------------------- Task 3 begin ----------------------------------
-# Return the three feature representations required by Task 3.
-def build_feature_extractors():
-    return {
-        "counts": CountVectorizer(),
-        "tf": TfidfVectorizer(use_idf=False),
-        "tf-idf": TfidfVectorizer(),
-    }
-
-
-
-
 #------------------------------- Tasks 2 and 3 ----------------------------------
 # Fit one vectorizer/classifier pipeline and return precision, recall, and F1.
 def evaluate_model(feature_name, vectorizer, classifier_name, classifier, train_data, test_data):
@@ -115,8 +103,20 @@ def evaluate_model(feature_name, vectorizer, classifier_name, classifier, train_
         runtime_seconds=runtime,
     )
 
+#------------------------------- Task 3 begin ----------------------------------
+# Return the three feature representations requird by Task 3.
+def build_feature_extractors():
+    return {
+        "counts": CountVectorizer(),
+        "tf": TfidfVectorizer(use_idf=False),
+        "tf-idf": TfidfVectorizer(),
+    }
+
+
+
+
 # Print out results for the report and/or save them as csv. sort is applied before both (None keeps the given order).
-def output_results_table(results, sort=None, output=["print"]):
+def output_results_table(results, sort=None, output=["print"], task=None):
     headers = [
         "Feature",
         "Classifier",
@@ -150,11 +150,11 @@ def output_results_table(results, sort=None, output=["print"]):
 
 
     # sort example: [("Classifier", "asc"), ("Precision (macro)", "desc")]; without second part, it means "asc".
-    # Sort by the last key first. The first key ends up with the highest priority eventually.
+    # Sort by the last key first. Reverse order sorting so that the earlier keys would have a higher priority
     for item in reversed(sort or []):
         column, direction = (item, "asc") if isinstance(item, str) else item
         col = headers.index(column)
-        # Numbers are compared as numbers, so ex: "20.50" doesn't come before "9.50" like it would as text.
+        # Numberical orders for numbers as strings are implemented:
         rows = sorted(rows, key=lambda row: float(row[col]) if row[col].replace(".", "", 1).isdigit() else row[col],
                       reverse=direction == "desc")
 
@@ -172,12 +172,47 @@ def output_results_table(results, sort=None, output=["print"]):
         print(format_row(rows))
 
     if "csv" in output:
-        os.makedirs("saved_data_sheets", exist_ok=True)
-        path = os.path.join("saved_data_sheets", f"results_{datetime.now():%y%m%d_%H%M}.csv")
+        path = os.path.join("saved_data_sheets", f"results_{task}.csv")
         with open(path, "w", newline="") as file:
             csv.writer(file).writerows([headers] + rows)
-        print(f"Saved {path}")
+        print(f"\n------------------------------------------------\nSaved {path} for Task {task}\n------------------------------------------------")
+        
+        
 
+#------------------------------- Task 4 begin ----------------------------------
+# Change one TfidfVectorizer parameters one at a time (others defaults).
+def tfidf_vectorizer_parameter_study(params, feature_type, classifier_name, train_data, test_data):
+    if train_data is None or test_data is None:
+        train_data, test_data = load_data()
+    classifier = build_classifiers()[classifier_name]
+
+    # for analyzer_ngram_range
+    combined_keys = {"analyzer_ngram_range": ("analyzer", "ngram_range")}
+
+    results = []
+    for param_name, values in params.items():
+        print(f"\nTask 4: comparing {param_name} values...")
+        for value in values:
+            if param_name in combined_keys:
+                kwargs = dict(zip(combined_keys[param_name], value))
+            else:
+                kwargs = {param_name: value}
+
+            # "English" (capitalized) raises an error! So we used "english"
+            if isinstance(kwargs.get("stop_words"), str):
+                kwargs["stop_words"] = kwargs["stop_words"].lower()
+
+            setting = ", ".join(f"{key}={val}" for key, val in kwargs.items())
+            print(f"Running {classifier_name} with tf-idf ({setting})...")
+            tfidf = TfidfVectorizer(**kwargs)
+            results.append(
+                evaluate_model(setting, tfidf, classifier_name, classifier, train_data, test_data)
+            )
+
+    # keep the given order so each parameter's values stay next to it
+    print("\nTask 4 results (one parameter changed at a time, rest at default):")
+    
+    return results
 
 
 def main():
@@ -217,7 +252,7 @@ def main():
     
     # Output the results
     # Print/Create CSV for the results
-    output_results_table(results,sort=[("Classifier","asc"),("Feature","asc")], output=["print","csv"])  # Sort based on "Classifier" and "Feature" for a better look
+    output_results_table(results,sort=[("Classifier","asc"),("Feature","asc")], output=["print","csv"], task="1-3")  # Sort based on "Classifier" and "Feature" for a better look
 
        
     best_result = results[0]
@@ -227,6 +262,46 @@ def main():
         f"(macro F1 = {best_result.f1_macro:.3f})."
     )
 
+    #------------------------------- Tasks 4 begin ----------------------------------
+    analyzer_ngram_range =[
+        ('word', (1, 1)),
+        ('word', (1, 2)),
+        ('word', (2, 2)),
+        ('char', (2, 4)),
+        ('char_wb', (2, 4))
+    ]
+    parameter_study_values = {
+        "lowercase":[True,False],
+        "stop_words":["English",None],
+        "analyzer_ngram_range":analyzer_ngram_range
+    }
+    
+    task4_results=tfidf_vectorizer_parameter_study(
+        parameter_study_values,
+        feature_type=best_result.feature_type,
+        classifier_name=best_result.classifier,
+        test_data=test_data,
+        train_data=train_data
+    )
+    
+    output_results_table(task4_results, output=["print", "csv"], task="4")
+
+    # Best results report for the task 4:
+    # Best value of each parameter.
+    print("\nBest value for each parameter in Task 4:")
+    start = 0
+    for param_name, values in parameter_study_values.items():
+        group = task4_results[start:start + len(values)]
+        start += len(values)
+        best_in_group = max(group, key=lambda result: result.f1_macro)
+        print(f"  {param_name}: {best_in_group.feature_type} (macro F1 = {best_in_group.f1_macro:.3f})")
+
+    best_task4_result = max(task4_results, key=lambda result: result.f1_macro)
+    print(
+        "\nBest TfidfVectorizer setting in Task 4: "
+        f"{best_task4_result.feature_type} with {best_task4_result.classifier} "
+        f"(macro F1 = {best_task4_result.f1_macro:.3f}, Task 1-3 default tf-idf was {best_result.f1_macro:.3f})."
+    )
 
 if __name__ == "__main__":
     main()
