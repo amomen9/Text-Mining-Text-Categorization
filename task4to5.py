@@ -24,6 +24,15 @@ from sklearn.svm import LinearSVC
 
 import csv
 
+import matplotlib.pyplot as plt
+
+from drawing_functions import (
+    fit_worst_and_best,
+    plot_confusion_matrices,
+    plot_feature_effects_side_by_side,
+    plot_score_time_trade_off,
+)
+
 #%%
 #------------------------------- begin ----------------------------------
 @dataclass(frozen=True)
@@ -262,6 +271,12 @@ def main():
         f"(macro F1 = {best_result.f1_macro:.3f})."
     )
 
+    # Plots for tasks 1-3: worst vs best side by side, then the scatter plot
+    worst_and_best = fit_worst_and_best(results, feature_extractors, classifiers, train_data, test_data)
+    plot_confusion_matrices(worst_and_best, test_data.target, train_data.target_names, task="1-3")
+    plot_feature_effects_side_by_side(worst_and_best, train_data.target_names, task="1-3")
+    plot_score_time_trade_off(results, task="1-3")
+
     #------------------------------- Tasks 4 begin ----------------------------------
     analyzer_ngram_range =[
         ('word', (1, 1)),
@@ -302,6 +317,11 @@ def main():
         f"{best_task4_result.feature_type} with {best_task4_result.classifier} "
         f"(macro F1 = {best_task4_result.f1_macro:.3f}, Task 1-3 default tf-idf was {best_result.f1_macro:.3f})."
     )
+
+    # Plot for task 4
+    plot_score_time_trade_off(task4_results, task="4")
+
+    plt.show()
 
 if __name__ == "__main__":
     main()
