@@ -5,12 +5,8 @@ This script covers task 1, 2, and 3 for Text Mining Assignment 1:
 3. Compares three feature types: counts, term frequency, and tf-idf.
 """
 #%%
-from __future__ import annotations
-
-
 import os
 from dataclasses import dataclass
-from datetime import datetime
 from time import perf_counter
 
 from sklearn.base import clone
@@ -190,9 +186,7 @@ def output_results_table(results, sort=None, output=["print"], task=None):
 
 #------------------------------- Task 4 begin ----------------------------------
 # Change one TfidfVectorizer parameters one at a time (others defaults).
-def tfidf_vectorizer_parameter_study(params, feature_type, classifier_name, train_data, test_data):
-    if train_data is None or test_data is None:
-        train_data, test_data = load_data()
+def tfidf_vectorizer_parameter_study(params, classifier_name, train_data, test_data):
     classifier = build_classifiers()[classifier_name]
 
     # for analyzer_ngram_range
@@ -288,12 +282,12 @@ def main():
     parameter_study_values = {
         "lowercase":[True,False],
         "stop_words":["English",None],
-        "analyzer_ngram_range":analyzer_ngram_range
+        "analyzer_ngram_range":analyzer_ngram_range,
+        "max_features":[1000,5000,10000,50000,None]
     }
     
     task4_results=tfidf_vectorizer_parameter_study(
         parameter_study_values,
-        feature_type=best_result.feature_type,
         classifier_name=best_result.classifier,
         test_data=test_data,
         train_data=train_data
