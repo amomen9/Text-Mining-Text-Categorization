@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Assignment 1_Text Mining - draft.aux
+Reallocating 'name_of_file' (item size: 1) to 13 items.
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: icml2026.bst
+Database file #1: bibliography.bib
+You've used 1 entry,
+            2773 wiz_defined-function locations,
+            600 strings with 5345 characters,
+and the built_in function-call counts, 1202 in all, are:
+= -- 87
+> -- 147
+< -- 0
++ -- 49
+- -- 48
+* -- 127
+:= -- 206
+add.period$ -- 3
+call.type$ -- 1
+change.case$ -- 19
+chr.to.int$ -- 1
+cite$ -- 2
+duplicate$ -- 21
+empty$ -- 43
+format.name$ -- 49
+if$ -- 225
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 1
+newline$ -- 13
+num.names$ -- 4
+pop$ -- 36
+preamble$ -- 1
+purify$ -- 18
+quote$ -- 0
+skip$ -- 29
+stack$ -- 0
+substring$ -- 33
+swap$ -- 1
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 11
+warning$ -- 0
+while$ -- 5
+width$ -- 0
+write$ -- 20
