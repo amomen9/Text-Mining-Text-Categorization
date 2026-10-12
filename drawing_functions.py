@@ -135,7 +135,7 @@ def plot_score_time_trade_off(results, task):
     # if all runs use the same classifier (task 4), the setting alone is a good enough name
     same_classifier = len({x.classifier for x in results}) == 1
 
-    # identical results are the same model (task 4 default setting shows up 3 times). One point, all names
+    # identical results are the same model (task 4 default setting shows up 4 times). One point, all names
     merged = {}
     for x in results:
         name = x.feature_type if same_classifier else f"{x.classifier} ({x.feature_type})"
