@@ -4,6 +4,8 @@ The plots follow the scikit-learn example "Classification of text documents usin
 https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
 """
 #%%
+import os
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -11,6 +13,14 @@ from matplotlib.text import Text
 
 from sklearn.base import clone
 from sklearn.metrics import ConfusionMatrixDisplay
+
+
+# Save the figure in plots/ with a static name, a new run overwrites the old file
+def save_plot(fig, file_name):
+    os.makedirs("plots", exist_ok=True)
+    path = os.path.join("plots", file_name)
+    fig.savefig(path, dpi=150, bbox_inches="tight")
+    print(f"Saved {path}")
 
 
 #------------------------------- Tasks 1-3 ----------------------------------
@@ -48,6 +58,7 @@ def plot_confusion_matrices(worst_and_best, y_test, target_names, task):
             f"on {result.feature_type} features (macro F1 = {result.f1_macro:.3f})"
         )
     fig.suptitle(f"Task {task}: worst vs best result", fontsize=16)
+    save_plot(fig, f"confusion_matrices_task{task}.png")
     return fig
 
 
@@ -114,6 +125,7 @@ def plot_feature_effects_side_by_side(worst_and_best, target_names, task):
             f"on {result.feature_type} features (macro F1 = {result.f1_macro:.3f})"
         )
     fig.suptitle(f"Task {task}: worst vs best result", fontsize=16)
+    save_plot(fig, f"feature_effects_task{task}.png")
     return fig
 
 
@@ -171,4 +183,5 @@ def plot_score_time_trade_off(results, task):
             step += 1
             text.xyann = (6, 3 * ((step + 1) // 2) * (-1 if step % 2 else 1))
         placed.append(Text.get_window_extent(text))
+    save_plot(fig, f"score_time_trade_off_task{task}.png")
     return fig
