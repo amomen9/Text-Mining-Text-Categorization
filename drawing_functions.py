@@ -5,6 +5,7 @@ https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_
 """
 #%%
 import os
+import re
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -12,6 +13,7 @@ import pandas as pd
 from matplotlib.text import Text
 
 from sklearn.base import clone
+from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics import ConfusionMatrixDisplay
 
 
@@ -130,18 +132,30 @@ def plot_feature_effects_side_by_side(worst_and_best, target_names, task):
 
 
 #------------------------------- Tasks 1-3 and 4 ----------------------------------
+# Task 4 names look like "analyzer=word, ngram_range=(1, 1)". True if every value in it is TfidfVectorizer's default
+def is_default_setting(name):
+    defaults = TfidfVectorizer().get_params()
+    pairs = [pair.split("=", 1) for pair in re.split(r", (?=\w+=)", name)]  # the comma inside (1, 1) is not a separator
+    return all(len(pair) == 2 and pair[0] in defaults and str(defaults[pair[0]]) == pair[1] for pair in pairs)
+
+
 # Score-time trade-off. results only keep the total time (vectorizing + training + test) per run
 def plot_score_time_trade_off(results, task):
     # if all runs use the same classifier (task 4), the setting alone is a good enough name
     same_classifier = len({x.classifier for x in results}) == 1
 
-    # identical results are the same model (task 4 default setting shows up 4 times). One point, all names
+    # identical results are the same model (task 4 default setting shows up 4 times). One point, named "Default"
+    # instead of listing every studied parameter value
     merged = {}
     for x in results:
-        name = x.feature_type if same_classifier else f"{x.classifier} ({x.feature_type})"
+        if is_default_setting(x.feature_type):
+            name = "Default"
+        else:
+            name = x.feature_type if same_classifier else f"{x.classifier} ({x.feature_type})"
         key = (x.classifier, x.f1_macro, x.precision_macro, x.recall_macro)
         if key in merged:
-            merged[key] = (merged[key][0] + "\n" + name, x.f1_macro, merged[key][2])
+            if name not in merged[key][0].split("\n"):
+                merged[key] = (merged[key][0] + "\n" + name, x.f1_macro, merged[key][2])
         else:
             merged[key] = (name, x.f1_macro, x.runtime_seconds)
     results = list(merged.values())
