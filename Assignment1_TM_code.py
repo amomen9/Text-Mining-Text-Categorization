@@ -1,8 +1,10 @@
 """
-This script covers task 1, 2, and 3 for Text Mining Assignment 1:
+This script covers tasks 1 to 4 for Text Mining Assignment 1:
 1. Loads all 20 categories from the 20 newsgroups dataset.
 2. Compares three sklearn classifiers, including Logistic Regression.
 3. Compares three feature types: counts, term frequency, and tf-idf.
+4. Tries different TfidfVectorizer settings (lowercase, stop_words, analyzer with ngram_range, max_features) with the best classifier and feature type.
+The plots need drawing_functions.py in the same folder.
 """
 #%%
 import os
