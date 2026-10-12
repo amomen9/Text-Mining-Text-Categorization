@@ -108,7 +108,7 @@
 \section{Introduction}\label{sec:introduction}
 
 Text categorization is the task of assigning documents to predefined categories based on their textual content. 
-In this assignment, we use the 20 Newsgroups dataset to compare classifiers and feature representations for multi-class text classification. \newtext{Unlike the scikit-learn tutorial, which uses only four of the newsgroups, we use all 20, and several of them are close in topic (e.g., the five comp.* groups), which makes the task harder.} 
+In this assignment, we use the 20 Newsgroups dataset to compare classifiers and feature representations for multi-class text classification. \newtext{Unlike the scikit-learn tutorial, which uses only four of the newsgroups, we use all 20, and several of them are close in topic (same subclass of documents, e.g., the five comp.* groups), which makes the task harder.} 
 We evaluate performance with precision, recall, and F1-score, and use the best-performing setup as the basis for further parameter experiments.
 % i only added a very compact one to meet the page number reuirements.
 
@@ -129,7 +129,7 @@ We evaluate performance with precision, recall, and F1-score, and use the best-p
 All experiments were implemented in a single Python script that prints the evaluation results for each setting. % to address task 5
  
 \subsection{Task 1: Dataset}
-We conducted a multi-class text classification experiment on the full 20 Newsgroups dataset using scikit-learn \newtext{\mbox{\citep{pedregosa2011scikit}}}. The experiments included all 20 categories in the dataset. We used the standard train and test subsets provided by scikit-learn, with 11,314 training documents and 7,532 test documents. \newtext{We kept the full posts, including headers, signature blocks, and quoted replies. The scikit-learn tutorial removes this metadata because it can make the task easier, so our scores are likely higher than they would be without it. All scores come from a single run on this fixed split, which is deterministic for all three models.} The goal was to compare how different feature representations and classifiers affect classification performance on the same benchmark task.
+We conducted a multi-class text classification experiment on the full 20 Newsgroups dataset using scikit-learn. The experiments included all 20 categories in the dataset. We used the standard train and test subsets provided by scikit-learn, with 11,314 training documents and 7,532 test documents. \newtext{We kept the full posts, including headers and signature blocks, as mentioned in the scikit-learn tutorial. The scikit-learn tutorial removes this metadata because it can make the task easier. All scores come from a single run on this on each trial this way, which is deterministic for all three models (The ordering of the documents defined by random\_state=42 does not matter)}. The goal was to compare how different feature representations and classifiers affect classification performance on the same benchmark task.
 
 \subsection{Tasks 2 and 3: Classifiers and feature representations}
 We evaluated three classifiers that are standard choices for sparse text classification in scikit-learn: Logistic Regression (\texttt{LogisticRegression}), Multinomial Naive Bayes (\texttt{MultinomialNB}), and Linear Support Vector Classification (\texttt{LinearSVC}). 
@@ -137,7 +137,7 @@ We evaluated three classifiers that are standard choices for sparse text classif
 Logistic Regression serves as a strong linear baseline for multi-class classification. 
 Multinomial Naive Bayes is commonly used for text data represented as word counts or weighted term frequencies. 
 Linear SVC is a margin-based linear model that is often effective for sparse, high-dimensional text features. 
-Each classifier was trained in a scikit-learn pipeline together with the corresponding vectorizer, so that feature extraction was fitted only on the training data and then applied to the test data. \newtext{All classifiers use the scikit-learn default hyperparameters ($C = 1$ for Logistic Regression and Linear SVC, smoothing $\alpha = 1$ for Naive Bayes); we only raised the iteration limits (1,000 and 10,000) so that the solvers converge, and we did not tune any hyperparameter.}
+Each classifier was trained in a scikit-learn pipeline together with the corresponding vectorizer, so that feature extraction was fitted only on the training data and then applied to the test data. \newtext{All classifiers use the scikit-learn default hyperparameters ($C = 1$ for Logistic Regression and Linear SVC, smoothing $\alpha = 1$ for Naive Bayes); we only raised the iteration limits (1,000 and 10,000) so that the solvers converge, but we did not tune any hyperparameter.}
 
 For text representation, we compared three feature weighting schemes.
  
@@ -296,17 +296,7 @@ The best setup from this comparison was therefore used as the starting point for
 % \section*{Acknowledgements}
 % Acknowledgements
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% REFERENCES: right after the Discussion, no fresh page (the assignment does
-% not ask for one and they count toward the 3 pages).
 \raggedbottom
-% In the unusual situation where you want a paper to appear in the
-% references without citing it in the main text, use \nocite
-% (\nocite{*} lists every entry of bibliography.bib; without any citation
-% BibTeX stops with "I found no \citation commands")
-\nocite{*}
-\bibliography{bibliography}
-\bibliographystyle{icml2026}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % REFLECTION: own page (page 4). The assignment lets it go on the 4th page and
