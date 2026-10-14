@@ -17,3 +17,9 @@ tmp/
 temp/
 Sessions CC/
 some_of_references/
+*.aux
+*.bbl
+*.fdb_latexmk
+*.fls
+*.out
+*.blg
