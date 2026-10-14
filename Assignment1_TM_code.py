@@ -48,16 +48,18 @@ class ExperimentResult:
 
 #------------------------------- Task 1 begin ----------------------------------
 # Load the train/test split for all 20 newsgroups categories.
-def load_data():
+def load_data(remove=()):
     train_data = fetch_20newsgroups(
         subset="train",
         shuffle=True,
         random_state=42,
+        remove=remove
     )
     test_data = fetch_20newsgroups(
         subset="test",
         shuffle=True,
         random_state=42,
+        remove=remove
     )
     return train_data, test_data
 
@@ -67,7 +69,7 @@ def build_classifiers():
     return {
         "Logistic Regression": LogisticRegression(max_iter=1000, random_state=42),
         "Multinomial Naive Bayes": MultinomialNB(),
-        "Linear SVC": LinearSVC(random_state=42, max_iter=10000), #increased to 10000 to aviod warning
+        "Linear SVC": LinearSVC(random_state=42, max_iter=50000), #increased to 10000 to aviod warning
     }
 
 #------------------------------- Tasks 2 and 3 ----------------------------------
@@ -222,7 +224,7 @@ def tfidf_vectorizer_parameter_study(params, classifier_name, train_data, test_d
 
 def main():
     #------------------------------- Task 1 begin ----------------------------------
-    train_data, test_data = load_data()
+    train_data, test_data = load_data(remove=("headers", "footers", "quotes"))
     print(f"Training documents: {len(train_data.data)}")
     print(f"Test documents: {len(test_data.data)}")
     print(f"Categories: {len(train_data.target_names)}")
