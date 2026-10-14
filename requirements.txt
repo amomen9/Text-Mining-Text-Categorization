@@ -1,0 +1,8 @@
+# tested with Python 3.14
+scikit-learn>=1.8.0
+numpy>=2.4.6
+pandas>=3.0.1
+matplotlib>=3.10.8
+
+# only needed for running Assignment1_TM_notebook.ipynb
+ipykernel>=7.2.0
