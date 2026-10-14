@@ -1,10 +1,10 @@
 Feature,Classifier,Precision (macro),Recall (macro),F1 (macro),Precision (weighted),Recall (weighted),F1 (weighted),Time (s)
-counts,Linear SVC,0.782,0.780,0.779,0.787,0.786,0.785,9.94
-tf,Linear SVC,0.821,0.816,0.816,0.826,0.825,0.823,4.15
-tf-idf,Linear SVC,0.851,0.846,0.846,0.854,0.853,0.852,3.11
-counts,Logistic Regression,0.786,0.782,0.782,0.792,0.789,0.789,70.87
-tf,Logistic Regression,0.724,0.714,0.713,0.727,0.726,0.721,20.11
-tf-idf,Logistic Regression,0.829,0.818,0.820,0.831,0.828,0.826,17.59
-counts,Multinomial Naive Bayes,0.762,0.764,0.745,0.762,0.773,0.751,1.96
-tf,Multinomial Naive Bayes,0.792,0.682,0.673,0.785,0.705,0.692,2.35
-tf-idf,Multinomial Naive Bayes,0.826,0.757,0.756,0.822,0.774,0.768,1.97
+counts,Linear SVC,0.570,0.562,0.564,0.579,0.572,0.573,27.33
+tf,Linear SVC,0.659,0.652,0.651,0.667,0.664,0.661,3.10
+tf-idf,Linear SVC,0.688,0.681,0.681,0.696,0.692,0.691,2.63
+counts,Logistic Regression,0.596,0.587,0.588,0.605,0.597,0.598,90.95
+tf,Logistic Regression,0.554,0.546,0.540,0.561,0.560,0.553,21.39
+tf-idf,Logistic Regression,0.677,0.661,0.659,0.683,0.674,0.671,12.99
+counts,Multinomial Naive Bayes,0.625,0.528,0.512,0.630,0.543,0.526,2.16
+tf,Multinomial Naive Bayes,0.659,0.460,0.472,0.669,0.480,0.490,2.12
+tf-idf,Multinomial Naive Bayes,0.722,0.584,0.585,0.724,0.606,0.605,2.01
