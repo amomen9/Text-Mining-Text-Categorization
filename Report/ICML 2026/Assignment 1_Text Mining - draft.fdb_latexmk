@@ -1,17 +1,8 @@
 # Fdb version 4
-["bibtex Assignment 1_Text Mining - draft"] 1791782379.32876 "Assignment 1_Text Mining - draft.aux" "Assignment 1_Text Mining - draft.bbl" "Assignment 1_Text Mining - draft" 1791782381.30477 0
-  "./bibliography.bib" 1791770771 543 c1889446dee05ca35d83515a3e79d7d5 ""
-  "./icml2026.bst" 1762533924 27147 88eb4aed280e585571f8eac50f39a681 ""
-  "Assignment 1_Text Mining - draft.aux" 1791782380 1279 efea395cfb419107de987765286c60f2 "pdflatex"
-  (generated)
-  "Assignment 1_Text Mining - draft.bbl"
-  "Assignment 1_Text Mining - draft.blg"
-  (rewritten before read)
-["pdflatex"] 1791782379.61862 "c:/Users/Ali/git/MyGitHubRepos/Courses Git/Text Mining/Text-Mining-Assignment-1/Report/ICML 2026/Assignment 1_Text Mining - draft.tex" "Assignment 1_Text Mining - draft.pdf" "Assignment 1_Text Mining - draft" 1791782381.30548 0
-  "Assignment 1_Text Mining - draft.aux" 1791782380 1279 efea395cfb419107de987765286c60f2 "pdflatex"
-  "Assignment 1_Text Mining - draft.bbl" 1791782379 883 eca6fcf08a0eba256e4792bfc442576f "bibtex Assignment 1_Text Mining - draft"
-  "Assignment 1_Text Mining - draft.out" 1791782380 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "Assignment 1_Text Mining - draft.tex" 1791781591 24114 4a44d8afff8cfd8470a0192402b4d5b3 ""
+["pdflatex"] 1791828811.30752 "c:/Users/Ali/git/MyGitHubRepos/Courses Git/Text Mining/Text-Mining-Assignment-1/Report/ICML 2026/Assignment 1_Text Mining - draft.tex" "Assignment 1_Text Mining - draft.pdf" "Assignment 1_Text Mining - draft" 1791828812.55778 0
+  "Assignment 1_Text Mining - draft.aux" 1791828812 845 296616c32d4230957f6c05906e0c7c1a "pdflatex"
+  "Assignment 1_Text Mining - draft.out" 1791828811 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "Assignment 1_Text Mining - draft.tex" 1791828769 23613 0144e63323d99590aabaed5b16671c07 ""
   "C:/Users/Ali/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1790177629 82864 33af9636ee278c30beabba717010dc8f ""
   "C:/Users/Ali/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1779066991 13332881 b0b3b76aaf7a67537599a65e82a950bd ""
   "C:/Users/Ali/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc" 1458473887 4993 80dc9bab7f31fb78a000ccfed0e27cab ""
@@ -138,7 +129,7 @@
   "C:/Users/Ali/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "algorithm.sty" 1762533924 2223 ada3eaa0c1bd465a639433dfafc2fc4e ""
   "algorithmic.sty" 1762533924 7414 ce084815cf0aab483787dbc4bf2ace9c ""
-  "c:/Users/Ali/git/MyGitHubRepos/Courses Git/Text Mining/Text-Mining-Assignment-1/Report/ICML 2026/Assignment 1_Text Mining - draft.tex" 1791781591 24114 4a44d8afff8cfd8470a0192402b4d5b3 ""
+  "c:/Users/Ali/git/MyGitHubRepos/Courses Git/Text Mining/Text-Mining-Assignment-1/Report/ICML 2026/Assignment 1_Text Mining - draft.tex" 1791828769 23613 0144e63323d99590aabaed5b16671c07 ""
   "fancyhdr.sty" 1791655459 32579 19e60610b63819fe670dfa1cd84a4e94 ""
   "icml2026.sty" 1762533924 27344 8c96f291f57623e81d0a232c8de55616 ""
   (generated)

@@ -45,17 +45,6 @@
 \usepackage{amsthm}
 \usepackage{ dsfont }
 
-% Yellow highlight for text that was added or changed while revising, so the
-% other team member can find it quickly. \newmath does the same for a new
-% display equation and \newtab for a new table (soul cannot highlight those).
-% Before handing in, switch all of it off at once with:
-%   \renewcommand{\newtext}[1]{#1}, \renewcommand{\newmath}[1]{#1} and
-%   \renewcommand{\newtab}[1]{#1}
-\usepackage{soul}
-\soulregister{\citep}{7}
-\newcommand{\newtext}[1]{\hl{#1}}
-\newcommand{\newmath}[1]{\colorbox{yellow}{$\displaystyle #1$}}
-\newcommand{\newtab}[1]{{\setlength{\fboxsep}{1pt}\colorbox{yellow}{#1}}}
 
 
 % preamble.tex belongs to the one-column assignment (geometry, lmodern, its
@@ -108,9 +97,9 @@
 \section{Introduction}\label{sec:introduction}
 
 Text categorization is the task of assigning documents to predefined categories based on their textual content. 
-In this assignment, we use the 20 Newsgroups dataset to compare classifiers and feature representations for multi-class text classification. \newtext{Unlike the scikit-learn tutorial, which uses only four of the newsgroups, we use all 20, and several of them are close in topic (same subclass of documents, e.g., the five comp.* groups), which makes the task harder.} 
+In this assignment, we use the full 20 Newsgroups dataset to compare classifiers and feature representations.  Unlike the scikit-learn tutorial, which uses only four of the newsgroups, we use all 20, and several of them are close in topic (same subclass of documents, e.g., the five comp.* groups), which makes the task harder. 
 We evaluate performance with precision, recall, and F1-score, and use the best-performing setup as the basis for further parameter experiments.
-% i only added a very compact one to meet the page number reuirements.
+
 
 
 % Conflict of Interest Disclosure (ICML 2026 author instructions):
@@ -129,7 +118,7 @@ We evaluate performance with precision, recall, and F1-score, and use the best-p
 All experiments were implemented in a single Python script that prints the evaluation results for each setting. % to address task 5
  
 \subsection{Task 1: Dataset}
-We conducted a multi-class text classification experiment on the full 20 Newsgroups dataset using scikit-learn. The experiments included all 20 categories in the dataset. We used the standard train and test subsets provided by scikit-learn, with 11,314 training documents and 7,532 test documents. \newtext{We kept the full posts, including headers and signature blocks, as mentioned in the scikit-learn tutorial. The scikit-learn tutorial removes this metadata because it can make the task easier. All scores come from a single run on this on each trial this way, which is deterministic for all three models (The ordering of the documents defined by random\_state=42 does not matter)}. The goal was to compare how different feature representations and classifiers affect classification performance on the same benchmark task.
+We conducted a multi-class text classification experiment on the full 20 Newsgroups dataset using scikit-learn. The experiments included all 20 categories in the dataset. We used the standard train and test subsets provided by scikit-learn, with 11,314 training documents and 7,532 test documents. We kept the full posts, including headers and signature blocks, as mentioned in the scikit-learn tutorial. The scikit-learn tutorial removes this metadata because it can make the task easier. All scores come from a single run on this on each trial this way, which is deterministic for all three models (The ordering of the documents defined by random\_state=42 does not matter). The goal was to compare how different feature representations and classifiers affect classification performance on the same benchmark task.
 
 \subsection{Tasks 2 and 3: Classifiers and feature representations}
 We evaluated three classifiers that are standard choices for sparse text classification in scikit-learn: Logistic Regression (\texttt{LogisticRegression}), Multinomial Naive Bayes (\texttt{MultinomialNB}), and Linear Support Vector Classification (\texttt{LinearSVC}). 
@@ -137,45 +126,41 @@ We evaluated three classifiers that are standard choices for sparse text classif
 Logistic Regression serves as a strong linear baseline for multi-class classification. 
 Multinomial Naive Bayes is commonly used for text data represented as word counts or weighted term frequencies. 
 Linear SVC is a margin-based linear model that is often effective for sparse, high-dimensional text features. 
-Each classifier was trained in a scikit-learn pipeline together with the corresponding vectorizer, so that feature extraction was fitted only on the training data and then applied to the test data. \newtext{All classifiers use the scikit-learn default hyperparameters ($C = 1$ for Logistic Regression and Linear SVC, smoothing $\alpha = 1$ for Naive Bayes); we only raised the iteration limits (1,000 and 10,000) so that the solvers converge, but we did not tune any hyperparameter.}
+Each classifier was trained in a scikit-learn pipeline together with the corresponding vectorizer, so that feature extraction was fitted only on the training data and then applied to the test data. All classifiers use the scikit-learn default hyperparameters ($C = 1$ for Logistic Regression and Linear SVC, smoothing $\alpha = 1$ for Naive Bayes); we only raised the iteration limits (1,000 and 10,000) so that the solvers converge, but we did not tune any hyperparameter.
 
 For text representation, we compared three feature weighting schemes.
  
 First, we used raw term counts with \texttt{CountVectorizer}, where each document is represented by the number of times each vocabulary term occurs. 
-Then, we used term frequency without inverse document frequency by applying \texttt{TfidfVectorizer(use\_idf=False)}. This \newtext{scales each document's count vector to unit (L2) length} but does not downweight terms that occur in many documents. 
+Then, we used term frequency without inverse document frequency by applying \texttt{TfidfVectorizer(use\_idf=False)}. This scales each document's count vector to unit (L2) length but does not downweight terms that occur in many documents. 
 Finally, we used tf-idf features with \texttt{TfidfVectorizer()}, which combines term frequency with inverse document frequency so that terms that are frequent in a document but less common across the corpus receive higher weights.
 
-\newtext{Formally, let $c_{t,d}$ be the number of times term $t$ occurs in document $d$, $\mathbf{c}_d$ the count vector of $d$, $n$ the number of training documents, and $\mathrm{df}_t$ the number of training documents that contain $t$. The three representations then assign the weights}
+In the lecture convention, let $\mathrm{tc}_{t,d}$ be the count of term $t$ in document $d$ (the count feature), $N$ the number of documents, and $\mathrm{df}_t$ the number of documents that contain $t$. Then
 \begin{equation}
-\newmath{x^{\text{count}}_{t,d} = c_{t,d}, \qquad x^{\text{tf}}_{t,d} = \frac{c_{t,d}}{\lVert \mathbf{c}_d \rVert_2},}
-\label{eq:count-tf}
+\mathrm{tf}_{t,d} = \begin{cases} 1+\log_{10}\mathrm{tc}_{t,d} & \text{if } \mathrm{tc}_{t,d} > 0,\\ 0 & \text{otherwise,} \end{cases}
+\label{eq:tf}
 \end{equation}
 \begin{equation}
-\newmath{x^{\text{tf-idf}}_{t,d} = \frac{c_{t,d}\,\mathrm{idf}_t}{\lVert \mathbf{c}_d \odot \mathbf{idf} \rVert_2}, \qquad \mathrm{idf}_t = \ln\frac{1+n}{1+\mathrm{df}_t} + 1,}
+\mathrm{idf}_t = \log_{10}\frac{N}{\mathrm{df}_t}, \qquad \text{tf-idf}_{t,d} = \mathrm{tf}_{t,d} \times \mathrm{idf}_t.
 \label{eq:tfidf}
 \end{equation}
-\newtext{where $\odot$ is the element-wise product and $\mathbf{idf}$ is the vector of all idf weights. The two $+1$ terms are the smoothing that scikit-learn applies by default: the first prevents a division by zero, and the second keeps terms that occur in every training document from getting a zero weight.}
+scikit-learn differs slightly: it uses the raw count as tf, and here is its idf formula
+\begin{equation}
+\mathrm{idf}_t = \ln\frac{1+N}{1+\mathrm{df}_t} + 1,
+\label{eq:idf-sklearn}
+\end{equation}
+and it scales every document vector to unit length. Our tf features are therefore these scaled counts without the idf factor.
 
 \subsection{Task 4: TfidfVectorizer parameter settings}
-\newtext{We took the best combination from Tasks 2 and 3, Linear SVC with tf-idf features, and changed one \mbox{\texttt{TfidfVectorizer}} parameter at a time while all others stayed at their defaults. We tried lowercasing on and off; stop word removal with the built-in English list of scikit-learn or none; five analyzer settings with their n-gram range (word unigrams, unigrams plus bigrams, bigrams only and character 2- to 4-grams with \texttt{char} and \texttt{char\_wb}, where \texttt{char\_wb} only forms n-grams inside word boundaries); and \texttt{max\_features}, which keeps only the most frequent terms of the training set, with 1,000, 5,000, 10,000 and 50,000 terms or no limit. The default setting is part of every group, so each group has its own reference row.}
+We took the best combination of Tasks 2 and 3 (Linear SVC with tf-idf) and changed one \mbox{\texttt{TfidfVectorizer}} parameter at a time, keeping the rest at the defaults: lowercasing on, no stop word removal, word unigrams and no \texttt{max\_features} limit. We tried lowercasing off; the built-in English stop word list; the analyzers word (1,2), word (2,2), \texttt{char} (2,4) and \texttt{char\_wb} (2,4), the latter only inside word boundaries; and \texttt{max\_features}, which keeps only the most frequent terms, of 1,000, 5,000, 10,000 and 50,000.
 
 \subsection{Evaluation}\label{sec:evaluation}
-Model performance was evaluated on the held-out test set using precision, recall, and F1-score. \newtext{For a class $k$ with $\mathrm{TP}_k$ true positives, $\mathrm{FP}_k$ false positives, and $\mathrm{FN}_k$ false negatives on the test set,}
-\begin{equation}
-\newmath{P_k = \frac{\mathrm{TP}_k}{\mathrm{TP}_k+\mathrm{FP}_k}, \qquad R_k = \frac{\mathrm{TP}_k}{\mathrm{TP}_k+\mathrm{FN}_k},}
-\label{eq:pr}
-\end{equation}
-\begin{equation}
-\newmath{F1_k = \frac{2P_kR_k}{P_k+R_k},}
-\label{eq:f1}
-\end{equation}
-\newtext{where macro averaging takes the plain mean of $P_k$, $R_k$, and $F1_k$ over the $K = 20$ classes, and weighted averaging weights class $k$ by its share $N_k/N$ of the $N$ test documents.} 
+Model performance was evaluated on the held-out test set using precision, recall, and F1-score. For each class, precision is the share of correctly predicted documents to the total number of documents, recall is the share of the class's posts that the model finds, and F1 is the mean of the two.
 Both macro-averaged and weighted-averaged scores are reported. 
 Macro averages give equal weight to each class and are useful for comparing performance across all categories regardless of their frequency, 
 while weighted averages take the number of test examples per class into account and therefore reflect overall performance on the full test set. 
 We used macro F1 as the main criterion for selecting the best classifier and feature representation, 
 as it balances precision and recall while treating all categories equally.
-\newtext{Time in \mbox{Tables~\ref{tab:task23} and~\ref{tab:task4}} is the wall-clock time for fitting and predicting in a single run on one machine, so it only gives a rough comparison.}
+Time in \mbox{Tables~\ref{tab:task23} and~\ref{tab:task4}} is the duration for fitting and predicting in a single run.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -184,14 +169,14 @@ as it balances precision and recall while treating all categories equally.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Results}\label{sec:results}
 
-\newtext{We left figures out of the report to stay within the page limit. The confusion matrices, average feature effect plots and score-time trade-off plots are available in the notebook \mbox{\texttt{Assignment1\_TM\_notebook.ipynb}}, which is handed in together with the other assignment files.}
+We left figures out of the report (in the notebook handed in together with the assignment) to stay within the page limit. The confusion matrices, average feature effect plots and score-time trade-off plots are available in the notebook
 
 \subsection{Tasks 2 and 3}
 \begin{table}[t]
-\caption[Results of Tasks 2 and 3]{\newtext{Test scores of the three classifiers with the three feature representations on all 20 newsgroups (Tasks 2 and 3). P, R, and F1 are macro averages, W.~F1 is the weighted F1-score, and Time is the run time in seconds \mbox{(Section~\ref{sec:evaluation})}. LR, MNB, and SVC stand for Logistic Regression, Multinomial Naive Bayes, and Linear SVC. Linear SVC with tf-idf features (in bold) gives the best scores. Single run on the standard train/test split.}}
+\caption[Results of Tasks 2 and 3]{Tasks 2 and 3: test scores per classifier and feature type. P, R, F1: macro averages; W.~F1: weighted F1; Time: run time in seconds. LR, MNB, SVC: Logistic Regression, Multinomial Naive Bayes, Linear SVC. Best in bold.}
 \label{tab:task23}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\newtab{\begin{tabular}{llccccr}
+\begin{tabular}{llccccr}
 \toprule
  & & \multicolumn{3}{c}{Macro} & W. & \\
 \cmidrule(lr){3-5}
@@ -209,16 +194,16 @@ SVC & counts & 0.782 & 0.780 & 0.779 & 0.785 & 9.59 \\
     & tf     & 0.821 & 0.816 & 0.816 & 0.823 & 3.03 \\
     & \textbf{tf-idf} & \textbf{0.851} & \textbf{0.846} & \textbf{0.846} & \textbf{0.852} & 2.78 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
-\newtext{\mbox{Table~\ref{tab:task23}} lists the test scores of all nine combinations of classifier and feature representation. Linear SVC with tf-idf features achieved the highest macro F1-score (0.846) and the highest weighted F1-score (0.852), followed by Logistic Regression with tf-idf (0.820) and Linear SVC with tf (0.816). Multinomial Naive Bayes was the fastest classifier, with less than two seconds per run, while Logistic Regression needed between 17.5 and 67.6 seconds.}
+\mbox{Table~\ref{tab:task23}} lists the test scores of all nine combinations of classifier and feature representation. Linear SVC with tf-idf features achieved the highest macro F1-score (0.846) and the highest weighted F1-score (0.852), followed by Logistic Regression with tf-idf (0.820) and Linear SVC with tf (0.816). Multinomial Naive Bayes was the fastest classifier, with less than two seconds per run, while Logistic Regression needed between 17.5 and 67.6 seconds.
 
 \subsection{Task 4}
 \begin{table}[t]
-\caption[Results of Task 4]{\newtext{Task 4: test scores of Linear SVC with tf-idf when one \mbox{\texttt{TfidfVectorizer}} parameter is changed and the rest stays at default. Columns as in \mbox{Table~\ref{tab:task23}}. The default (lowercase True, stop\_words None, word (1,1), max\_features None) shows up once in every group. Only word unigrams plus bigrams (in bold) beat the default; a small vocabulary costs a lot of score and character n-grams cost a lot of time.}}
+\caption[Results of Task 4]{Task 4: Linear SVC with tf-idf, one \mbox{\texttt{TfidfVectorizer}} parameter changed at a time. Columns as in \mbox{Table~\ref{tab:task23}}. Each group contains the default setting. Best in bold.}
 \label{tab:task4}
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
-\newtab{\begin{tabular}{llccccr}
+\begin{tabular}{llccccr}
 \toprule
  & & \multicolumn{3}{c}{Macro} & W. & \\
 \cmidrule(lr){3-5}
@@ -242,34 +227,34 @@ max\_features & 1000        & 0.644 & 0.642 & 0.641 & 0.649 & 2.73 \\
               & 50000       & 0.850 & 0.845 & 0.845 & 0.851 & 2.88 \\
               & None        & 0.851 & 0.846 & 0.846 & 0.852 & 2.90 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table}
-\newtext{\mbox{Table~\ref{tab:task4}} shows the Task 4 results. Only one setting beats the default (macro F1 0.846): word unigrams plus bigrams with 0.851. Turning lowercasing off or removing stop words changes macro F1 by at most 0.002. Bigrams alone reach 0.800 and the character analyzers 0.834 to 0.837, at 44 to 59 seconds instead of about 3. With \texttt{max\_features} the score goes up with the vocabulary size, from 0.641 at 1,000 terms to 0.845 at 50,000.}
+In \mbox{Table~\ref{tab:task4}}, \textbf{only one setting beats the default} (macro F1 0.846): word unigrams plus bigrams (0.851), so the defaults seem reasonable. Lowercasing and stop word removal change macro F1 by at most 0.002. Bigrams alone reach 0.800 and the character analyzers 0.834 to 0.837, at 44 to 59~s instead of about 3~s. The score rises with \texttt{max\_features}, from 0.641 (1,000 terms) to 0.845 (50,000). Most settings are very close (see the figure in the notebook).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Discussion}\label{sec:discussion}
 
 \subsection{Tasks 2 and 3}
-For \newtext{Tasks 2 and 3}, the best-performing combination was Linear SVC with tf-idf features. 
+For Tasks 2 and 3, the best-performing combination was Linear SVC with tf-idf features. 
 This result is consistent with the traits of text classification data: the document-term matrix is sparse and high-dimensional, and linear models are often effective in this setting. 
 Compared with raw counts or term frequency alone, tf-idf gives less weight to generic terms that occur in many documents and more weight to the terms that are more specific to particular categories. 
 This likely helps the classifier focus on words that are more informative for distinguishing between newsgroups.
 
 The comparison also shows why it is useful to test both classifiers and feature representations rather than choosing only one model in advance. 
 Multinomial Naive Bayes is a simple and efficient baseline for text classification, but its assumptions may be less flexible than those of linear discriminative models. 
-Logistic Regression and Linear SVC are both strong linear methods, but Linear SVC achieved the highest macro F1-score in our \newtext{Tasks 2 and 3} experiments. 
+Logistic Regression and Linear SVC are both strong linear methods, but Linear SVC achieved the highest macro F1-score in our Tasks 2 and 3 experiments. 
 The best setup from this comparison was therefore used as the starting point for the Task 4 parameter experiments.
 
-\newtext{Two results do not follow the overall pattern. First, tf without idf is the weakest representation for Logistic Regression (macro F1 0.713) and Multinomial Naive Bayes (0.673), and both classifiers do better with raw counts. In a tf vector \mbox{(Eq.~\eqref{eq:count-tf})}, frequent function words such as \emph{the} and \emph{of} take a large part of the unit length, so the informative words get very small values. Logistic Regression then needs large weights for them, which the default penalty ($C = 1$) likely discourages, and for Naive Bayes the small per-class totals are outweighed by the smoothing $\alpha = 1$, which flattens the word probabilities. The confusion matrix of Naive Bayes with tf shows the effect: it labels 200 of 319 alt.atheism posts and 165 of 251 talk.religion.misc posts as soc.religion.christian. This lowers the recall of many classes but the precision of only one, which fits its high macro precision and low macro recall (0.792 versus 0.682). Second, even the best model confuses topically close groups: Linear SVC with tf-idf classifies only 154 of 251 talk.religion.misc posts correctly, and it assigns 88 of 310 talk.politics.misc posts to talk.politics.guns.}
+Two results break the pattern. First, tf is the weakest representation for Logistic Regression (0.713) and Naive Bayes (0.673), below raw counts. In the scaled tf vectors, common words such as \emph{the} and \emph{of} take up most of the length, so informative words get tiny values, which the default regularization of Logistic Regression and the smoothing of Naive Bayes likely suppress. Naive Bayes with tf labels 200 of 319 alt.atheism and 165 of 251 talk.religion.misc posts as soc.religion.christian, hence its high precision but low recall (0.792 versus 0.682). Second, even the best model confuses close groups: it gets only 154 of 251 talk.religion.misc posts right and puts 88 of 310 talk.politics.misc posts into talk.politics.guns.
 
 
 \subsection{Task 4}
-\newtext{Lowercasing and stop word removal hardly matter here. Stop words occur in almost every post, so tf-idf already gives them a low idf weight \mbox{(Eq.~\eqref{eq:tfidf})} and removing them changes little; and differences of 0.001 to 0.002 are within the noise we mention in \mbox{Section~\ref{sec:limitations}}. Adding word bigrams to the unigrams helps a bit (0.851 against 0.846), likely because word pairs such as names and fixed phrases carry topic information that single words miss. But it costs about four times the run time (12.7 against 2.9 seconds). Bigrams alone are much worse (0.800): most bigrams are rare, so a test post likely shares only few of them with the training set. Character n-grams are slightly worse and about 15 to 20 times slower; they can help with spelling variants, but here whole words are already good features. For \texttt{max\_features} the score keeps rising with the vocabulary size and is almost flat between 50,000 terms and the full vocabulary (0.845 against 0.846). So the 50,000 most frequent terms hold nearly all the useful information.}
+Lowercasing and stop word removal hardly matter: tf-idf already gives stop words a low weight \mbox{(Eq.~\eqref{eq:tfidf})}, and differences of 0.001 to 0.002 are within noise \mbox{(Section~\ref{sec:limitations})}. Adding bigrams helps a bit (0.851 against 0.846), likely because names and fixed phrases carry topic information, but it takes about four times longer. Bigrams alone are much worse (0.800) since most bigrams are rare. Character n-grams are slightly worse and 15 to 20 times slower. The score is almost flat from 50,000 terms to the full vocabulary (0.845 against 0.846), so the 50,000 most frequent terms hold nearly all the useful information.
 
-\newtext{So the best setup we found is Linear SVC on tf-idf features of word unigrams and bigrams, with a macro F1 of 0.851. Overall the feature weighting mattered more than most vectorizer settings: going from tf to tf-idf raised macro F1 by up to 0.107 (for Logistic Regression), while the vectorizer settings changed it by at most 0.012, apart from bigrams alone and vocabularies of 10,000 terms or less.}
+So our best setup is Linear SVC on tf-idf of word unigrams and bigrams (macro F1 0.851). Overall the feature weighting mattered more than the vectorizer settings: tf to tf-idf raised macro F1 by up to 0.107, while most settings changed it by at most 0.012.
 
-\subsection{\texorpdfstring{\newtext{Limitations}}{Limitations}}\label{sec:limitations}
-\newtext{All numbers come from one run on one fixed split, so we have no error bars; with 7,532 test posts, differences of a few thousandths in macro F1 may be within noise. We kept the default hyperparameters of every classifier, so the ranking could change after tuning, e.g. Logistic Regression with a larger $C$. We also kept headers and quotes in the posts, which likely makes our scores optimistic. And in Task 4 we changed one parameter at a time with Linear SVC only, so interactions between the parameters were not tested.}
+\subsection{Limitations}\label{sec:limitations}
+All numbers come from one run on one fixed split, so differences of a few thousandths may be noise. We used default hyperparameters, so tuning (e.g. a larger $C$ for Logistic Regression) could change the ranking. Keeping the post metadata likely makes our scores optimistic. And Task 4 changed one parameter at a time with Linear SVC only, so interactions were not tested.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Software and Data (optional; text from the ICML 2026 example paper):
@@ -301,13 +286,27 @@ The best setup from this comparison was therefore used as the starting point for
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % REFLECTION: own page (page 4). The assignment lets it go on the 4th page and
 % it is the only part outside the 3 page limit.
-\startpartwithhead{Reflection}
+
 \section*{Reflection}
 
-\newtext{We chose to use the ICML 2026 report writing format.}
+We chose to use the ICML 2026 report writing format.
 
-\newtext{\textbf{Work division.} Shuxin did Tasks 1 to 3 and Ali did Tasks 4 and 5.}
+\textbf{Work division.} Shuxin did Tasks 1 to 3, and Ali did Tasks 4 and 5.
 
-\newtext{\textbf{Use of AI assistants.} (a) \textbf{Placeholder: which assistant(s) we used.} (b) \textbf{Placeholder: for which tasks (understanding, programming, debugging, writing, editing).} (c) \textbf{Placeholder: our reflection on the use (was it helpful, did it work, did we notice any errors in the output).}}
+\textbf{Use of AI assistants.} 
+(a) We used \textbf{Claude}. 
+(b) Tasks: 
+learning theories; 
+digging into the values of parameters like \mbox{\texttt{TfidfVectorizer}} defaults;
+\textbf{Third point};
+checking if the code and report are correct and comprehensive with respect to the assignment's demands;
+checking the report with respect to the ICML and standard report writing guidelines;
+finding dead parts in the code;
+splitting the code parts through the notebook (ipynb) cells, then we wrote the explanation ourselves;
+partly copied the plot modules from the scikit-learn tutorial, partly modified them with Claude.
+(c) Then we fixed the rightful errors in our work that the AI assistant flagged. It helped with all the items above and saved us unnecessary time on things unrelated to the course.
+
+
+
 
 \end{document}
