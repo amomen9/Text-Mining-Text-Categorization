@@ -4,6 +4,7 @@ tempCodeRunner*
 __pycache__/
 .ipynb_checkpoints
 spaCy Notes.docx
+Notes.docx
 spaCy_tests.py
 scikit-learn_tests.py
 *.log
