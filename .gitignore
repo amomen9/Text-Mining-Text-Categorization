@@ -9,7 +9,7 @@ spaCy_tests.py
 scikit-learn_tests.py
 *.log
 .sixth/
-.claude/
+
 CLAUDE.md
 .pyc
 temp*
