@@ -1,1 +1,1 @@
-# Text-Mining-Assignment-1
+# Text-Mining-Text-Categorization
