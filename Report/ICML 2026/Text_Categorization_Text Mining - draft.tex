@@ -1,10 +1,10 @@
-%%%%%%%% Text Mining - Assignment 1: Text Categorization %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%% Text Mining - Text Categorization of Newsgroup Posts %%%%%%%%%%%%%%%%%%%%%%
 %% Built on the ICML 2026 template (example_paper.tex).
 %% Compile with: pdflatex, bibtex, pdflatex, pdflatex.
 %%
-%% Space plan (assignment limit: 3 pages hard maximum and everything counts,
+%% Space plan (limit in the task description: 3 pages hard maximum and everything counts,
 %% References and any appendix too. Only the Reflection paragraph is outside
-%% the limit, it may go on page 4). The assignment says 2-2.5 pages is enough:
+%% the limit, it may go on page 4). The task description says 2-2.5 pages is enough:
 %% Introduction max 10 lines, Methods, Results tables (precision, recall, F1)
 %% for Tasks 1-3 and Task 4, short Discussion. Task specific text sits under a
 %% "Task #" heading in each section, not in Introduction or Conclusion.
@@ -47,11 +47,11 @@
 
 
 
-% preamble.tex belongs to the one-column assignment (geometry, lmodern, its
+% preamble.tex belongs to the one-column report (geometry, lmodern, its
 % own hyperref options) and breaks the ICML layout, so it is not loaded here.
 % \input{preamble}
 
-\icmltitlerunning{Assignment 1: Text Categorization}
+\icmltitlerunning{Text Categorization of Newsgroup Posts}
 
 % \startpartwithhead{<part>}: starts <part> (Reflection) on a fresh
 % page, in the left column, with <part> alone as the running head.
@@ -63,7 +63,7 @@
 \begin{document}
 
 \twocolumn[
-\icmltitle{Assignment 1: Text Categorization}
+\icmltitle{Text Categorization of Newsgroup Posts}
 
 % "equal" marks equal contribution with a superscript * after the name
 % (remove it from an author's labels if that author did not contribute equally)
@@ -97,7 +97,7 @@
 \section{Introduction}\label{sec:introduction}
 
 Text categorization is the task of assigning documents to predefined categories based on their textual content. 
-In this assignment, we use the full 20 Newsgroups dataset to compare classifiers and feature representations.  Unlike the scikit-learn tutorial, which uses only four of the newsgroups, we use all 20, and several of them are close in topic (same subclass of documents, e.g., the five comp.* groups), which makes the task harder. 
+In this work, we use the full 20 Newsgroups dataset to compare classifiers and feature representations.  Unlike the scikit-learn tutorial, which uses only four of the newsgroups, we use all 20, and several of them are close in topic (same subclass of documents, e.g., the five comp.* groups), which makes the task harder. 
 We evaluate performance with precision, recall, and F1-score, and use the best-performing setup as the basis for further parameter experiments.
 
 
@@ -169,7 +169,7 @@ Time in \mbox{Tables~\ref{tab:task23} and~\ref{tab:task4}} is the duration for f
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Results}\label{sec:results}
 
-We left figures out of the report (in the notebook handed in together with the assignment) to stay within the page limit. The confusion matrices, average feature effect plots and score-time trade-off plots are available in the notebook
+We left figures out of the report (in the notebook handed in together with it) to stay within the page limit. The confusion matrices, average feature effect plots and score-time trade-off plots are available in the notebook
 
 \subsection{Tasks 2 and 3}
 \begin{table}[t]
@@ -284,7 +284,7 @@ All numbers come from one run on one fixed split, so differences of a few thousa
 \raggedbottom
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% REFLECTION: own page (page 4). The assignment lets it go on the 4th page and
+% REFLECTION: own page (page 4). The task description lets it go on the 4th page and
 % it is the only part outside the 3 page limit.
 
 \section*{Reflection}
@@ -299,7 +299,7 @@ We chose to use the ICML 2026 report writing format.
 learning theories; 
 digging into the values of parameters like \mbox{\texttt{TfidfVectorizer}} defaults;
 \textbf{Third point};
-checking if the code and report are correct and comprehensive with respect to the assignment's demands;
+checking if the code and report are correct and comprehensive with respect to the demands of the task description;
 checking the report with respect to the ICML and standard report writing guidelines;
 finding dead parts in the code;
 splitting the code parts through the notebook (ipynb) cells, then we wrote the explanation ourselves;
