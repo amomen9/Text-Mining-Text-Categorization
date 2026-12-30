@@ -4,7 +4,7 @@ This repository contains the code for Assignment 1 of the Text Mining course.
 
 ## Current Status
 
-Tasks 1-3 are implemented in `task1to3.py`.
+Tasks 1-3 are implemented in `Text_Categorization_TM_code.py`.
 
 The script:
 
@@ -25,7 +25,7 @@ The script:
 Run:
 
 ```bash
-python task1to3.py
+python Text_Categorization_TM_code.py
 ```
 
 The script downloads the 20 Newsgroups data automatically through scikit-learn if it is not already cached locally.
