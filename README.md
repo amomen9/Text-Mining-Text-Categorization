@@ -1,6 +1,6 @@
-# Assignment 1: Text Categorization
+# Text Categorization of Newsgroup Posts
 
-This repository contains the code for Assignment 1 of the Text Mining course.
+This repository contains the text categorization code for the Text Mining course.
 
 ## Current Status
 
