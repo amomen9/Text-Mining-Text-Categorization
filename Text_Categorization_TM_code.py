@@ -1,5 +1,5 @@
 """
-This script covers tasks 1 to 4 for Text Mining Assignment 1:
+This script covers tasks 1 to 4 of text categorization for the Text Mining course:
 1. Loads all 20 categories from the 20 newsgroups dataset.
 2. Compares three sklearn classifiers, including Logistic Regression.
 3. Compares three feature types: counts, term frequency, and tf-idf.

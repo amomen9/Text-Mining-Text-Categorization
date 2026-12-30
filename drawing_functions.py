@@ -1,5 +1,5 @@
 """
-Plotting functions for Text Mining Assignment 1.
+Plotting functions for text categorization in the Text Mining course.
 The plots follow the scikit-learn example "Classification of text documents using sparse features":
 https://scikit-learn.org/stable/auto_examples/text/plot_document_classification_20newsgroups.html
 """
